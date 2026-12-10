@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
 import test from 'node:test';
-import { Bot, SudoBotApiError } from '../src/index.ts';
+import { Bot, SudoBotApiError, verifyWebhookSignature } from '../src/index.ts';
 
 test('getMe and sendMessage', async () => {
   const calls: { url: string; init?: RequestInit }[] = [];
@@ -33,4 +34,12 @@ test('api error', async () => {
     assert.equal(err.error, 'feature_disabled');
     return true;
   });
+});
+
+test('webhook signature', () => {
+  const secret = '0123456789abcdef';
+  const body = Buffer.from('{"updateId":1}');
+  const good = 'sha256=' + createHmac('sha256', secret).update(body).digest('hex');
+  assert.equal(verifyWebhookSignature(secret, body, good), true);
+  assert.equal(verifyWebhookSignature(secret, body, 'sha256=deadbeef'), false);
 });

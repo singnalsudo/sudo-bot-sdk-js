@@ -34,7 +34,8 @@ await bot.startPolling();
 
 - Long-poll (`startPolling`) with backoff
 - `sendMessage` with automatic idempotency keys
-- Webhook helpers (`setWebhook`, `deleteWebhook`, `getWebhookInfo`)
+- Webhook client (`setWebhook`, `deleteWebhook`, `getWebhookInfo`)
+- Webhook server (`startWebhook`, `verifyWebhookSignature`)
 - Command menu (`setMyCommands` / `getMyCommands`)
 - Mini App `verifyWebAppInitData`
 
