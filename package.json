@@ -1,0 +1,43 @@
+{
+  "name": "@singnalsudo/bot-sdk",
+  "version": "0.1.2",
+  "description": "Official JavaScript/TypeScript SDK for the Sudo Messenger Bot API",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/singnalsudo/sudo-bot-sdk-js.git"
+  },
+  "keywords": [
+    "sudo",
+    "bot",
+    "messenger",
+    "sdk"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
