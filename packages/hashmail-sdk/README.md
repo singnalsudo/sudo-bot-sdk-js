@@ -12,7 +12,7 @@ const { email } = await Hashmail.getEmail();
 
 Open the Sudo Mini App from its registered HTTPS origin. The SDK reads the Sudo launch credential automatically and resolves the address. It makes no mailbox login request and stores no credentials.
 
-For a new grant, send `/emailshare on` in the user's private @hashmailbot chat. This grants address discovery to all registered Sudo Mini Apps. Use `/emailshare off` to revoke future SDK access or `/emailshare status` to inspect the setting. The grant is off by default. A primary Hashmail account must already exist.
+Address discovery is enabled by default for linked primary Hashmail accounts. The user can opt out in their private @hashmailbot chat using `/emailshare off`, check the setting with `/emailshare status`, or re-enable sharing with `/emailshare on`. Previously disabled or ambiguous legacy preferences are preserved. A primary Hashmail account must already exist.
 
 ## Package
 
@@ -27,7 +27,7 @@ npm pack
 Install the resulting archive in your Mini App project:
 
 ```sh
-npm install /path/to/sudo-bot-sdk-js/packages/hashmail-sdk/hashmail-sdk-1.0.0.tgz
+npm install /path/to/sudo-bot-sdk-js/packages/hashmail-sdk/hashmail-sdk-1.0.1.tgz
 ```
 
 ```ts
@@ -38,7 +38,7 @@ try {
   // Use email in the Mini App.
 } catch (error) {
   if (error instanceof HashmailError && error.code === 'consent_required') {
-    // Ask the user to enable email sharing in the private bot chat.
+    // The address is unavailable or sharing is disabled; respect the user's preference.
   }
 }
 ```

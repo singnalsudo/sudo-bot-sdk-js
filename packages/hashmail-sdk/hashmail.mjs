@@ -75,7 +75,7 @@ export async function getEmail({initData, signal} = {}) {
     return Object.freeze({email: body.email});
   }
   if (response.status === 403 && body?.code === 'consent_required') {
-    throw new HashmailError('consent_required', 'In your private @hashmailbot chat, use /emailshare on once, then retry.');
+    throw new HashmailError('consent_required', 'No shared Hashmail address. If you have disabled sharing, you can re-enable it with /emailshare on in your private @hashmailbot chat.');
   }
   if (response.status === 401) throw new HashmailError('invalid_launch', 'Reopen this Mini App in Sudo.');
   if (response.status === 429) throw new HashmailError('rate_limited', 'Retry in a moment.');
