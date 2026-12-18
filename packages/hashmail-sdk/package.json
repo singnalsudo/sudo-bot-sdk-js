@@ -1,0 +1,28 @@
+{
+  "name": "@hashmail/sdk",
+  "version": "1.0.0",
+  "description": "Resolve the current Sudo user's shared primary Hashmail address",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./hashmail.d.mts",
+      "import": "./hashmail.mjs"
+    }
+  },
+  "files": [
+    "hashmail.mjs",
+    "hashmail.d.mts",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/singnalsudo/sudo-bot-sdk-js.git",
+    "directory": "packages/hashmail-sdk"
+  },
+  "homepage": "https://hashmail.ai/auth/sdk/v1/demo",
+  "scripts": {
+    "test": "node --test hashmail.test.mjs"
+  }
+}

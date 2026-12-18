@@ -44,6 +44,13 @@ Optional: `apiBaseUrl` only when pointing at local/staging (defaults to `https:/
 
 Keep-alive is handled by the platform `fetch` / undici connection pool. Prefer a stable Node 20+ runtime close to your Sudo chat region for lowest latency.
 
+## Hashmail Mini App SDK
+
+Resolve a Sudo user's shared primary Hashmail email address in a registered Mini App. The standalone SDK includes JavaScript, TypeScript definitions, and integration examples.
+
+- [Hashmail SDK package and setup guide](packages/hashmail-sdk/README.md)
+- [Live SDK module](https://hashmail.ai/auth/sdk/v1/hashmail.mjs)
+
 ## License
 
 MIT
